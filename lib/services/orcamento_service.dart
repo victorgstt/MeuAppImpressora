@@ -1,37 +1,16 @@
-class PrinterService {
-  String sanitizarTextoEscPos(String texto) {
-    return texto
-        .replaceAll(RegExp(r'[\x00-\x1F\x7F]'), '')
-        .trim();
+class OrcamentoService {
+  double calcularSubtotalItem({required double pesoKg, required double precoKg}) {
+    if (pesoKg <= 0 || precoKg <= 0) {
+      throw ArgumentError('Peso e preco por quilo devem ser maiores que zero.');
+    }
+    return double.parse((pesoKg * precoKg).toStringAsFixed(2));
   }
 
-  String formatarRecibo58mm({
-    required int orcamentoId,
-    required String cliente,
-    required List itens,
-    required double total,
-  }) {
-    final buffer = StringBuffer();
-    final clienteSeguro = sanitizarTextoEscPos(cliente);
-
-    buffer.writeln('================================');
-    buffer.writeln('    METAL NOBRE RECICLAGEM      ');
-    buffer.writeln('   Taguatinga - DF | Recibo     ');
-    buffer.writeln('================================');
-    buffer.writeln('Orcamento: #$orcamentoId');
-    buffer.writeln('Cliente: $clienteSeguro');
-    buffer.writeln('--------------------------------');
-
-    for (final item in itens) {
-      final mat = sanitizarTextoEscPos(item['material'].toString());
-      final peso = (item['peso_kg'] as num).toDouble().toStringAsFixed(2);
-      final sub = (item['subtotal'] as num).toDouble().toStringAsFixed(2);
-      buffer.writeln('$mat ($peso kg) - R\$ $sub');
-    }
-
-    buffer.writeln('--------------------------------');
-    buffer.writeln('TOTAL GERAL: R\$ ${total.toStringAsFixed(2)}');
-    buffer.writeln('================================');
-    return buffer.toString();
+  double calcularTotalLote(List> itens) {
+    final soma = itens.fold<double>(
+      0.0,
+      (acumulado, item) => acumulado + (item['subtotal'] as double),
+    );
+    return double.parse(soma.toStringAsFixed(2));
   }
 }
