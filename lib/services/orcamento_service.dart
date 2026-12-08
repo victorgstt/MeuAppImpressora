@@ -6,10 +6,10 @@ class OrcamentoService {
     return double.parse((pesoKg * precoKg).toStringAsFixed(2));
   }
 
-  double calcularTotalLote(List> itens) {
+  double calcularTotalLote(List itens) {
     final soma = itens.fold<double>(
       0.0,
-      (acumulado, item) => acumulado + (item['subtotal'] as double),
+      (acumulado, item) => acumulado + (item['subtotal'] as num).toDouble(),
     );
     return double.parse(soma.toStringAsFixed(2));
   }
