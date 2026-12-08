@@ -1,0 +1,19 @@
+name: Testes Automatizados MVP
+
+on:
+  push:
+    branches: [ main, feat/integracao-servicos-mvp ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: flutter test -r expanded
