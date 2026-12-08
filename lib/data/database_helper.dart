@@ -79,6 +79,16 @@ class DatabaseHelper {
     return await db.query('orcamentos', orderBy: 'id DESC');
   }
 
+  Future<List>> buscarOrcamentosPorCliente(String termo) async {
+    final db = await instance.database;
+    return await db.query(
+      'orcamentos',
+      where: 'cliente LIKE ?',
+      whereArgs: ['%${termo.trim()}%'],
+      orderBy: 'id DESC',
+    );
+  }
+
   Future<void> excluirOrcamento(int id) async {
     final db = await instance.database;
     await db.delete('orcamentos', where: 'id = ?', whereArgs: [id]);
